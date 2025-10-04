@@ -1,0 +1,210 @@
+:root {
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 6px 16px rgba(0,0,0,.12);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.16);
+
+  --bg: #0f1222;           /* fondo app */
+  --surface: #151835;      /* tarjetas / paneles */
+  --surface-2: #1b1f44;
+  --text: #e9ecff;         /* texto principal */
+  --text-muted: #b7bce6;
+  --border: #2a2f63;
+  --ring: #8ea2ff;
+  --primary: #8fa3ff;      /* acento */
+  --primary-strong: #6f86ff;
+  --success: #3ddc97;
+  --warning: #ffd166;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --surface-2: #f3f5ff;
+    --text: #1f2437;
+    --text-muted: #596081;
+    --border: #e3e6f3;
+    --ring: #5164ff;
+    --primary: #3b57ff;
+    --primary-strong: #2d46ff;
+  }
+}
+
+html, body, #app {
+  height: 100%;
+  background: radial-gradient(1200px 800px at 10% 0%, rgba(99, 102, 241, .18) 0%, transparent 45%),
+              radial-gradient(900px 600px at 90% 20%, rgba(16, 185, 129, .14) 0%, transparent 50%),
+              var(--bg);
+  color: var(--text);
+  font: 500 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+.form {
+  max-width: 680px;
+  margin: clamp(16px, 5vw, 48px) auto;
+  padding: clamp(16px, 4vw, 28px);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 20px;
+}
+
+.estudios-container,
+.diasSemanas-container {
+  background: color-mix(in oklab, var(--surface) 85%, black 0%);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.form h2 {
+  font-size: clamp(1.15rem, 1.6vw + .6rem, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: .2px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form label,
+.form .salida {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.salida {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(143, 163, 255, .09);
+  border: 1px dashed color-mix(in oklab, var(--ring) 60%, transparent);
+}
+.salida strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.radios {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.radios label {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--surface-2) 84%, transparent);
+  transition: transform .06s ease, border-color .15s ease, background .2s ease, box-shadow .2s ease;
+  cursor: pointer;
+}
+
+.radios label:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in oklab, var(--ring) 30%, var(--border));
+}
+
+.radios input[type="radio"] {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.radios label:has(input[type="radio"]:checked) {
+  border-color: var(--ring);
+  background: color-mix(in oklab, var(--primary) 14%, var(--surface-2));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
+}
+
+.radios input[type="radio"]:checked + span,
+.radios input[type="radio"]:checked ~ * {
+  color: var(--text);
+}
+
+.diasSemanas-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.diasSemanas-container select {
+  width: 100%;
+  appearance: none;
+  background: linear-gradient(180deg, var(--surface-2), color-mix(in oklab, var(--surface) 90%, white));
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .06s ease;
+  /* Flecha personalizada simple */
+  background-image:
+     linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+     linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+     calc(100% - 18px) calc(50% - 3px),
+     calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.diasSemanas-container select:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--ring) 35%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.diasSemanas-container select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 25%, transparent);
+}
+
+.diasSemanas-container select:has(> option:disabled:checked) {
+  color: var(--text-muted);
+}
+
+.form :focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 25%, transparent);
+  border-color: var(--ring);
+}
+
+@media (min-width: 720px) {
+  .form {
+    gap: 24px;
+    padding: 28px 32px;
+  }
+  .estudios-container,
+  .diasSemanas-container {
+    padding: 20px;
+  }
+}
+
+.hr {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  border: 0; margin: 8px 0 12px;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  background: rgba(99, 102, 241, .15);
+  color: var(--primary);
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+}
